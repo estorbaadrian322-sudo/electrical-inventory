@@ -1,9 +1,9 @@
-
 import "dotenv/config";
 import express from "express";
 import path from "node:path";
 
 import turso from "./database.turso";
+import { demoAuth } from "./middleware/auth";
 
 // ========================================
 // ROUTE IMPORTS
@@ -36,31 +36,14 @@ const isVercel = process.env.VERCEL === "1";
 
 app.disable("x-powered-by");
 
+// Protect all inventory API endpoints.
+// Local development remains unchanged.
+
+app.use("/api", demoAuth);
+
 app.use(express.json({
     limit: "100kb"
 }));
-
-// ========================================
-// TEMPORARY DEPLOYMENT PROTECTION
-// ========================================
-
-// Block inventory APIs on Vercel until
-// production authentication is implemented.
-
-app.use("/api", (req, res, next) => {
-
-    if (isVercel && req.path !== "/health") {
-
-        return res.status(403).json({
-            success: false,
-            message: "Production authentication is required."
-        });
-
-    }
-
-    next();
-
-});
 
 app.use(express.static(
     path.resolve("public")
@@ -133,7 +116,6 @@ for (const route of routes) {
     console.log(
         `${route.name} API registered: ${route.path}`
     );
-
 }
 
 // ========================================
@@ -165,7 +147,9 @@ app.get("/api/health", async (req, res) => {
         const connected =
             Number(result.rows[0]?.connected) === 1;
 
-        return res.status(connected ? 200 : 503).json({
+        return res.status(
+            connected ? 200 : 503
+        ).json({
 
             server: "Running",
 
@@ -176,10 +160,13 @@ app.get("/api/health", async (req, res) => {
             databaseType: "Turso",
 
             cloudDatabase: {
+
                 status: connected
                     ? "Connected"
                     : "Disconnected",
+
                 type: "Turso"
+
             },
 
             environment: isVercel
@@ -216,7 +203,11 @@ app.get("/api/health", async (req, res) => {
 app.use("/api", (req, res) => {
 
     res.status(404).json({
+
+        success: false,
+
         message: "API endpoint not found."
+
     });
 
 });
@@ -252,6 +243,8 @@ if (!isVercel) {
         console.log("Database: Turso Cloud");
 
         console.log("Local SQLite: Disabled");
+
+        console.log("Authentication: Local Development");
 
         console.log("----------------------------------------");
 
