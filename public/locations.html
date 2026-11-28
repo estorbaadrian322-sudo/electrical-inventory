@@ -1,0 +1,348 @@
+<!-- ========================================
+     ADD / EDIT LOCATION MODAL
+======================================== -->
+
+<dialog id="addLocationModal" class="modal">
+
+    <div class="modal-header">
+
+        <h2 id="locationModalTitle">Add Location</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeLocationModal"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="addLocationForm" class="form-grid">
+
+        <!-- Location Name -->
+
+        <div class="form-group full-width">
+
+            <label for="locationName">
+                Location Name
+            </label>
+
+            <input type="text"
+                   id="locationName"
+                   maxlength="100"
+                   placeholder="Enter location name"
+                   required>
+
+        </div>
+
+        <!-- Branch Selection -->
+
+        <div class="form-group full-width">
+
+            <label for="locationBranch">
+                Branch
+            </label>
+
+            <select id="locationBranch" required>
+
+                <option value="">
+                    Select Branch
+                </option>
+
+            </select>
+
+            <small class="field-hint">
+                Select the branch responsible for this location.
+            </small>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="form-group full-width">
+
+            <label for="locationDescription">
+                Description
+            </label>
+
+            <textarea id="locationDescription"
+                      rows="4"
+                      maxlength="500"
+                      placeholder="Enter location description"></textarea>
+
+        </div>
+
+        <!-- Modal Footer -->
+
+        <div class="modal-footer full-width">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelLocation">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="primary-button"
+                    id="saveLocationButton">
+                Save Location
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- ========================================
+     VIEW LOCATION DETAILS MODAL
+======================================== -->
+
+<dialog id="viewLocationModal"
+        class="modal location-details-modal">
+
+    <div class="modal-header">
+
+        <h2>Location Details</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeViewLocation"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="location-details-content">
+
+        <!-- Location Information -->
+
+        <h3>Location Information</h3>
+
+        <div class="location-information">
+
+            <div class="location-detail-field">
+
+                <label>Location Name</label>
+
+                <p id="viewLocationName">-</p>
+
+            </div>
+
+            <div class="location-detail-field">
+
+                <label>Branch</label>
+
+                <p id="viewLocationBranch">
+                    Unassigned
+                </p>
+
+            </div>
+
+            <div class="location-detail-field">
+
+                <label>Assigned Teams</label>
+
+                <p id="viewLocationTeam">
+                    Unassigned
+                </p>
+
+            </div>
+
+            <div class="location-detail-field">
+
+                <label>Team Leaders / References</label>
+
+                <p id="viewLocationLeader">
+                    Unassigned
+                </p>
+
+            </div>
+
+            <div class="location-detail-field full-width">
+
+                <label>Description</label>
+
+                <p id="viewLocationDescription">-</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             ASSIGNED TEAMS
+        ======================================== -->
+
+        <h3>Assigned Teams</h3>
+
+        <div class="location-table-wrapper">
+
+            <table class="location-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Team Leader / Reference</th>
+                        <th>Assigned Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="locationTeamsTable">
+
+                    <tr>
+                        <td colspan="3" class="empty-state">
+                            No teams assigned.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ========================================
+             INDIVIDUALLY TRACKED TOOLS
+        ======================================== -->
+
+        <h3>Individually Tracked Tools</h3>
+
+        <p class="location-section-description">
+            Tools monitored through individual asset codes
+            and barcodes.
+        </p>
+
+        <div class="location-table-wrapper">
+
+            <table class="location-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Tool Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="locationIndividualToolsTable">
+
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No individual tools available.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ========================================
+             QUANTITY-TRACKED TOOLS
+        ======================================== -->
+
+        <h3>Quantity-Tracked Tools</h3>
+
+        <p class="location-section-description">
+            Inventory monitored according to quantity
+            and unit of measurement.
+        </p>
+
+        <div class="location-table-wrapper">
+
+            <table class="location-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Tool Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="locationQuantityToolsTable">
+
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            No quantity-tracked tools available.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ========================================
+             TEAM-HELD TOOLS
+        ======================================== -->
+
+        <h3>Team-Held Quantity Tools</h3>
+
+        <p class="location-section-description">
+            Quantity-tracked tools currently assigned
+            to teams at this location.
+        </p>
+
+        <div class="location-table-wrapper">
+
+            <table class="location-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Tool Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="locationTeamToolsTable">
+
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No team-held quantity tools.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="secondary-button"
+                id="closeLocationDetails">
+            Close
+        </button>
+
+    </div>
+
+</dialog>

@@ -1,0 +1,290 @@
+
+<!-- ========================================
+     VIEW INVENTORY TOOL
+======================================== -->
+
+<dialog id="viewItemModal"
+        class="modal item-details-modal">
+
+    <!-- Modal Header -->
+
+    <div class="modal-header">
+
+        <h2>Tool Details</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeViewItem"
+                aria-label="Close">
+
+            &times;
+
+        </button>
+
+    </div>
+
+    <div class="item-details-content">
+
+        <!-- ========================================
+             MAIN BARCODE DISPLAY
+        ======================================== -->
+
+        <div class="item-barcode-display">
+
+            <!-- Tool Name -->
+
+            <h2 id="viewItemName"
+                class="item-barcode-name">
+
+                -
+
+            </h2>
+
+            <!-- Scannable Barcode -->
+
+            <div class="item-barcode-preview">
+
+                <svg id="viewItemBarcodeSvg"
+                     role="img"
+                     aria-label="Tool barcode">
+                </svg>
+
+            </div>
+
+            <!-- Barcode Number -->
+
+            <p id="viewItemBarcode"
+               class="item-barcode-number">
+
+                -
+
+            </p>
+
+            <!-- Barcode Actions -->
+
+            <div class="item-barcode-actions">
+
+                <button type="button"
+                        class="primary-button"
+                        id="printItemBarcode"
+                        disabled>
+
+                    Print Barcode
+
+                </button>
+
+                <button type="button"
+                        class="secondary-button"
+                        id="copyItemBarcode"
+                        disabled>
+
+                    Copy Barcode
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <hr class="item-details-divider">
+
+        <!-- ========================================
+             TOOL INFORMATION
+        ======================================== -->
+
+        <h3>Tool Information</h3>
+
+        <dl class="item-information-plain">
+
+            <!-- Tool Code -->
+
+            <div class="item-plain-field">
+
+                <dt>Tool Code</dt>
+
+                <dd id="viewItemCode">-</dd>
+
+            </div>
+
+            <!-- Value Category -->
+
+            <div class="item-plain-field">
+
+                <dt>Value Category</dt>
+
+                <dd id="viewItemCategory">-</dd>
+
+            </div>
+
+            <!-- Tracking Type -->
+
+            <div class="item-plain-field">
+
+                <dt>Tracking Type</dt>
+
+                <dd id="viewItemTracking">-</dd>
+
+            </div>
+
+            <!-- Unit of Measurement -->
+
+            <div class="item-plain-field">
+
+                <dt>Unit of Measurement</dt>
+
+                <dd id="viewItemUnit">-</dd>
+
+            </div>
+
+            <!-- Actual Stock -->
+
+            <div class="item-plain-field">
+
+                <dt>Stock</dt>
+
+                <dd id="viewItemQuantity">0</dd>
+
+            </div>
+
+            <!-- Tool Status -->
+
+            <div class="item-plain-field">
+
+                <dt>Status</dt>
+
+                <dd id="viewItemStatus">-</dd>
+
+            </div>
+
+            <!-- Tool Description -->
+
+            <div class="item-plain-field full-width">
+
+                <dt>Description</dt>
+
+                <dd id="viewItemDescription">-</dd>
+
+            </div>
+
+        </dl>
+
+        <!-- ========================================
+             FRONTEND COMPATIBILITY
+        ======================================== -->
+
+        <div hidden style="display: none !important;">
+
+            <span id="viewItemMinimumStock">0</span>
+
+            <table>
+
+                <tbody id="itemAssetsTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <hr class="item-details-divider">
+
+        <!-- ========================================
+             STOCK BY LOCATION
+        ======================================== -->
+
+        <h3>Stock by Location</h3>
+
+        <div class="table-wrapper">
+
+            <table class="item-details-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Branch</th>
+                        <th>Location</th>
+                        <th>Stock</th>
+                        <th>Unit</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="itemQuantitiesTable">
+
+                    <tr>
+
+                        <td colspan="4"
+                            class="empty-state">
+
+                            No quantity stock recorded.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <hr class="item-details-divider">
+
+        <!-- ========================================
+             TEAM-HELD QUANTITIES
+        ======================================== -->
+
+        <h3>Team-Held Quantities</h3>
+
+        <div class="table-wrapper">
+
+            <table class="item-details-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Team</th>
+                        <th>Location</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="itemTeamQuantitiesTable">
+
+                    <tr>
+
+                        <td colspan="4"
+                            class="empty-state">
+
+                            No quantities assigned to teams.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MODAL FOOTER
+    ======================================== -->
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="secondary-button"
+                id="closeItemDetails">
+
+            Close
+
+        </button>
+
+    </div>
+
+</dialog>

@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Team Leader | Electrical Inventory System</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/barcode.css">
+</head>
+
+<body class="team-leader-body">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">EI</div>
+
+            <div>
+                <h2>Electrical</h2>
+                <span>Team Leader</span>
+            </div>
+
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active"
+                    data-page="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-link"
+                    data-page="myTools">
+                My Tools
+            </button>
+
+            <button class="nav-link"
+                    data-page="scanner">
+                Scan Barcode
+            </button>
+
+            <button class="nav-link"
+                    data-page="location">
+                Team Location
+            </button>
+
+            <button class="nav-link"
+                    data-page="transactions">
+                Transaction History
+            </button>
+
+            <div class="menu-label">ACCOUNT</div>
+
+            <button class="nav-link"
+                    data-page="profile">
+                Profile
+            </button>
+
+            <a href="/" class="leader-back-link">
+                Back to Home
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Electrical Inventory</span>
+            <small>Version 1.0.0</small>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button id="menuToggle"
+                        class="menu-toggle"
+                        aria-label="Toggle navigation">
+                    &#9776;
+                </button>
+
+                <h2 id="pageTitle">Dashboard</h2>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-avatar">TL</div>
+
+                <div>
+                    <strong id="headerLeaderName">
+                        Team Leader
+                    </strong>
+
+                    <small id="headerTeamName">
+                        Not assigned
+                    </small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="page-container">
+
+            <!-- Dashboard -->
+
+            <section id="dashboard" class="page active">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Team Overview</h1>
+
+                        <p>
+                            Monitor your team's tools,
+                            location, and inventory activities.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="refreshDashboard">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <!-- Primary Barcode Scanner -->
+                <div class="dashboard-scanner-panel">
+                    <svg class="dashboard-scanner-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 7V4h3 M17 4h3v3 M20 17v3h-3 M7 20H4v-3 M7 8v8 M10 8v8 M14 8v8 M17 8v8"/>
+                    </svg>
+                    <h2>Scan Barcode</h2>
+                    <p>Scan a tool to add, borrow, or return.</p>
+                    <button type="button" id="dashboardScanButton" class="dashboard-open-scanner" aria-haspopup="dialog">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/>
+                            <circle cx="12" cy="13" r="3"/>
+                        </svg>
+                        Open Scanner
+                    </button>
+                </div>
+
+                <div class="panel leader-team-summary">
+
+                    <div>
+                        <small>Assigned Team</small>
+                        <h3 id="dashboardTeamName">
+                            Not assigned
+                        </h3>
+                    </div>
+
+                    <div>
+                        <small>Branch</small>
+                        <h3 id="dashboardBranchName">-</h3>
+                    </div>
+
+                    <div>
+                        <small>Project Location</small>
+                        <h3 id="dashboardLocationName">-</h3>
+                    </div>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Individual Tools</span>
+                        <h2 id="totalAssignedTools">0</h2>
+                        <small>Assigned physical assets</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>High-Value Item Types</span>
+                        <h2 id="highValueTools">0</h2>
+                        <small>Assigned high-value equipment</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Low-Value Item Types</span>
+                        <h2 id="lowValueTools">0</h2>
+                        <small>Assigned low-value inventory</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Borrowed Tools</span>
+                        <h2 id="borrowedTools">0</h2>
+                        <small>Borrowed individual assets</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Tools In Use</span>
+                        <h2 id="toolsInUse">0</h2>
+                        <small>Currently in use</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Damaged Tools</span>
+                        <h2 id="damagedTools">0</h2>
+                        <small>Requires attention</small>
+                    </div>
+
+                </div>
+
+                <!-- Quick Actions -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+
+                   <div class="leader-quick-actions">
+
+                            <button class="secondary-button"
+                                    data-page="myTools">
+
+                                View My Tools
+
+                            </button>
+
+                            <button class="secondary-button"
+                                    data-page="transactions">
+
+                                Transaction History
+
+                            </button>
+
+                        </div>
+
+                </div>
+
+                <!-- Recent Transactions -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Recent Transactions</h3>
+
+                        <button class="secondary-button"
+                                data-page="transactions">
+                            View All
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Tool</th>
+                                    <th>Transaction</th>
+                                    <th>Quantity</th>
+                                    <th>Location</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="5"
+                                        class="empty-state">
+                                        No transactions available.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- My Tools -->
+
+            <section id="myTools" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>My Tools</h1>
+                        <p>Monitor tools assigned to your team.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <input type="search"
+                               id="toolSearch"
+                               placeholder="Search tool or asset code...">
+
+                        <select id="toolCategoryFilter">
+
+                            <option value="">
+                                All Categories
+                            </option>
+
+                            <option value="HIGH">
+                                High Value
+                            </option>
+
+                            <option value="LOW">
+                                Low Value
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <h3>Individual Tool Assets</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Asset Code</th>
+                                    <th>Tool Name</th>
+                                    <th>Category</th>
+                                    <th>Barcode</th>
+                                    <th>Condition</th>
+                                    <th>Status</th>
+                                    <th>Location</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="assignedToolsTable">
+                                <tr>
+                                    <td colspan="8"
+                                        class="empty-state">
+                                        No individual tools assigned.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Quantity-Based Tools</h3>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Quantity</th>
+                                    <th>Unit</th>
+                                    <th>Location</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="assignedQuantitiesTable">
+                                <tr>
+                                    <td colspan="5"
+                                        class="empty-state">
+                                        No quantities assigned.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Barcode Scanner -->
+
+<section id="scanner" class="page">
+
+    <div class="page-heading">
+
+        <div>
+            <h1>Scan Barcode</h1>
+
+            <p>
+                Scan tools and check inventory
+                availability for your team.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="panel scanner-team-summary">
+        <span id="scannerSelectedTeam">No team selected</span>
+        <button type="button" id="changeScannerTeam" class="secondary-button" aria-haspopup="dialog">Change Team</button>
+    </div>
+
+    <!-- Shared Barcode Scanner -->
+
+    <div id="barcodeContainer">
+
+        <div class="panel">
+            Loading barcode scanner...
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================
+     BORROW TOOLS
+======================================== -->
+
+<section id="borrow" class="page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h1>Borrow Tools</h1>
+
+            <p>Borrow available tools for your team.</p>
+
+        </div>
+
+        <button type="button"
+                class="secondary-button"
+                data-page="scanner">
+
+            Back to Scanner
+
+        </button>
+
+    </div>
+
+    <div class="panel">
+
+        <form id="borrowForm" class="form-grid">
+
+            <!-- Barcode -->
+
+            <div class="form-group">
+
+                <label for="borrowBarcode">
+                    Barcode
+                </label>
+
+                <input type="text"
+                       id="borrowBarcode"
+                       readonly>
+
+            </div>
+
+            <!-- Scanned Tool -->
+
+            <div class="form-group">
+
+                <label for="borrowItem">
+                    Tool Name
+                </label>
+
+                <select id="borrowItem" required>
+
+                    <option value="">
+                        Scan a tool first
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Team Leader -->
+
+            <div class="form-group">
+
+                <label for="borrowTeamLeader">
+                    Team Leader Name
+                </label>
+
+                <input type="text"
+                       id="borrowTeamLeader"
+                       readonly>
+
+            </div>
+
+            <!-- Assigned Team -->
+
+            <div class="form-group">
+
+                <label for="borrowTeamName">
+                    Assigned Team
+                </label>
+
+                <input type="text"
+                       id="borrowTeamName"
+                       readonly>
+
+            </div>
+
+            <!-- Team Location -->
+
+            <div class="form-group">
+
+                <label for="borrowTeamLocation">
+                    Team Location
+                </label>
+
+                <input type="text"
+                       id="borrowTeamLocation"
+                       readonly>
+
+            </div>
+
+            <!-- Storage Location -->
+
+            <div class="form-group">
+
+                <label for="borrowLocation">
+                    Borrow From
+                </label>
+
+                <select id="borrowLocation" required>
+
+                    <option value="">
+                        Select storage location
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Available Quantity -->
+
+            <div class="form-group">
+
+                <label>Available Quantity</label>
+
+                <p id="borrowAvailableQuantity"
+                   class="transaction-quantity">
+
+                    0
+
+                </p>
+
+            </div>
+
+            <!-- Borrow Quantity -->
+
+            <div class="form-group">
+
+                <label for="borrowQuantity">
+                    Quantity to Borrow
+                </label>
+
+                <input type="number"
+                       id="borrowQuantity"
+                       min="1"
+                       step="1"
+                       value="1"
+                       required>
+
+            </div>
+
+            <!-- Remarks -->
+
+            <div class="form-group full-width">
+
+                <label for="borrowRemarks">
+                    Remarks (Optional)
+                </label>
+
+                <textarea id="borrowRemarks"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Purpose of borrowing"></textarea>
+
+            </div>
+
+            <!-- Transaction Buttons -->
+
+            <div class="full-width">
+
+                <div class="transaction-form-actions">
+
+                    <button type="button"
+                            class="secondary-button"
+                            data-page="scanner">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="confirmBorrowButton"
+                            class="primary-button"
+                            disabled>
+
+                        Confirm Borrow
+
+                    </button>
+
+                </div>
+
+                <p class="leader-pending-note">
+
+                    Borrowing is pending backend integration.
+
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     ADD ITEMS TO MY TOOLS
+======================================== -->
+
+<section id="addItems" class="page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h1>Add Items</h1>
+
+            <p>
+                Add existing storage items to your team's tools.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="secondary-button"
+                data-page="scanner">
+
+            Back to Scanner
+
+        </button>
+
+    </div>
+
+    <div class="panel">
+
+        <form id="addItemsForm" class="form-grid">
+
+            <!-- Barcode -->
+
+            <div class="form-group">
+
+                <label for="addItemsBarcode">
+                    Barcode
+                </label>
+
+                <input type="text"
+                       id="addItemsBarcode"
+                       readonly>
+
+            </div>
+
+            <!-- Scanned Item -->
+
+            <div class="form-group">
+
+                <label for="addItemsItem">
+                    Item Name
+                </label>
+
+                <select id="addItemsItem" required>
+
+                    <option value="">
+                        Scan an item first
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Team Leader -->
+
+            <div class="form-group">
+
+                <label for="addItemsTeamLeader">
+                    Team Leader Name
+                </label>
+
+                <input type="text"
+                       id="addItemsTeamLeader"
+                       readonly>
+
+            </div>
+
+            <!-- Assigned Team -->
+
+            <div class="form-group">
+
+                <label for="addItemsTeam">
+                    Assigned Team
+                </label>
+
+                <input type="text"
+                       id="addItemsTeam"
+                       readonly>
+
+            </div>
+
+            <!-- Team Location -->
+
+            <div class="form-group">
+
+                <label for="addItemsTeamLocation">
+                    Team Location
+                </label>
+
+                <input type="text"
+                       id="addItemsTeamLocation"
+                       readonly>
+
+            </div>
+
+            <!-- Storage Location -->
+
+            <div class="form-group">
+
+                <label for="addItemsLocation">
+                    Storage Location
+                </label>
+
+                <select id="addItemsLocation" required>
+
+                    <option value="">
+                        Select storage location
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Available Quantity -->
+
+            <div class="form-group">
+
+                <label>Available Quantity</label>
+
+                <p id="addItemsAvailableQuantity"
+                   class="transaction-quantity">
+
+                    0
+
+                </p>
+
+            </div>
+
+            <!-- Quantity -->
+
+            <div class="form-group">
+
+                <label for="addItemsQuantity">
+                    Quantity to Add
+                </label>
+
+                <input type="number"
+                       id="addItemsQuantity"
+                       min="1"
+                       step="1"
+                       value="1"
+                       required>
+
+            </div>
+
+            <!-- Remarks -->
+
+            <div class="form-group full-width">
+
+                <label for="addItemsRemarks">
+                    Remarks (Optional)
+                </label>
+
+                <textarea id="addItemsRemarks"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Additional information"></textarea>
+
+            </div>
+
+            <!-- Transaction Buttons -->
+
+            <div class="full-width">
+
+                <div class="transaction-form-actions">
+
+                    <button type="button"
+                            class="secondary-button"
+                            data-page="scanner">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="confirmAddItemsButton"
+                            class="primary-button"
+                            disabled>
+
+                        Add to My Tools
+
+                    </button>
+
+                </div>
+
+                <p class="leader-pending-note">
+
+                    Adding items is pending backend integration.
+
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     RETURN TOOLS
+======================================== -->
+
+<section id="return" class="page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h1>Return Tools</h1>
+
+            <p>
+                Return tools currently held by your team.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="secondary-button"
+                data-page="scanner">
+
+            Back to Scanner
+
+        </button>
+
+    </div>
+
+    <div class="panel">
+
+        <form id="returnForm" class="form-grid">
+
+            <!-- Barcode -->
+
+            <div class="form-group">
+
+                <label for="returnBarcode">
+                    Barcode
+                </label>
+
+                <input type="text"
+                       id="returnBarcode"
+                       readonly>
+
+            </div>
+
+            <!-- Scanned Tool -->
+
+            <div class="form-group">
+
+                <label for="returnItem">
+                    Tool Name
+                </label>
+
+                <select id="returnItem" required>
+
+                    <option value="">
+                        Scan a tool first
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Team Leader -->
+
+            <div class="form-group">
+
+                <label for="returnTeamLeader">
+                    Team Leader Name
+                </label>
+
+                <input type="text"
+                       id="returnTeamLeader"
+                       readonly>
+
+            </div>
+
+            <!-- Assigned Team -->
+
+            <div class="form-group">
+
+                <label for="returnTeamName">
+                    Assigned Team
+                </label>
+
+                <input type="text"
+                       id="returnTeamName"
+                       readonly>
+
+            </div>
+
+            <!-- Team Location -->
+
+            <div class="form-group">
+
+                <label for="returnTeamLocation">
+                    Team Location
+                </label>
+
+                <input type="text"
+                       id="returnTeamLocation"
+                       readonly>
+
+            </div>
+
+            <!-- Return Destination -->
+
+            <div class="form-group">
+
+                <label for="returnLocation">
+                    Return Location
+                </label>
+
+                <select id="returnLocation" required>
+
+                    <option value="">
+                        Select return location
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Team Quantity -->
+
+            <div class="form-group">
+
+                <label>Quantity Held by Team</label>
+
+                <p id="returnAvailableQuantity"
+                   class="transaction-quantity">
+
+                    0
+
+                </p>
+
+            </div>
+
+            <!-- Return Quantity -->
+
+            <div class="form-group">
+
+                <label for="returnQuantity">
+                    Quantity to Return
+                </label>
+
+                <input type="number"
+                       id="returnQuantity"
+                       min="1"
+                       step="1"
+                       value="1"
+                       required>
+
+            </div>
+
+            <!-- Tool Condition -->
+
+            <div class="form-group full-width">
+
+                <label for="returnCondition">
+                    Tool Condition
+                </label>
+
+                <select id="returnCondition" required>
+
+                    <option value="">
+                        Select tool condition
+                    </option>
+
+                    <option value="GOOD">
+                        Good
+                    </option>
+
+                    <option value="FAIR">
+                        Fair
+                    </option>
+
+                    <option value="DAMAGED">
+                        Damaged
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Remarks -->
+
+            <div class="form-group full-width">
+
+                <label for="returnRemarks">
+                    Remarks (Optional)
+                </label>
+
+                <textarea id="returnRemarks"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Describe the condition or additional information"></textarea>
+
+            </div>
+
+            <!-- Transaction Buttons -->
+
+            <div class="full-width">
+
+                <div class="transaction-form-actions">
+
+                    <button type="button"
+                            class="secondary-button"
+                            data-page="scanner">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="confirmReturnButton"
+                            class="primary-button"
+                            disabled>
+
+                        Confirm Return
+
+                    </button>
+
+                </div>
+
+                <p class="leader-pending-note">
+
+                    Returning is pending backend integration.
+
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+            <!-- Team Location -->
+
+            <section id="location" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Team Location</h1>
+                        <p>View your assigned project location.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>Location Information</h3>
+
+                    <div class="setting-row">
+                        <span>Branch</span>
+                        <strong id="locationBranch">-</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Team</span>
+                        <strong id="locationTeam">-</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Project Location</span>
+                        <strong id="locationName">-</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Description</span>
+                        <strong id="locationDescription">-</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Transaction History -->
+
+            <section id="transactions" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Transaction History</h1>
+
+                        <p>
+                            Monitor your team's inventory movements.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <input type="search"
+                               id="transactionSearch"
+                               placeholder="Search transactions...">
+
+                        <select id="transactionFilter">
+
+                            <option value="">
+                                All Transactions
+                            </option>
+
+                            <option value="BORROW">
+                                Borrow
+                            </option>
+
+                            <option value="RETURN">
+                                Return
+                            </option>
+
+                            <option value="TRANSFER">
+                                Transfer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Tool</th>
+                                    <th>Transaction</th>
+                                    <th>Quantity</th>
+                                    <th>From Location</th>
+                                    <th>To Location</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionTable">
+
+                                <tr>
+                                    <td colspan="7"
+                                        class="empty-state">
+                                        No transaction records.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Profile -->
+
+            <section id="profile" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>View your account and team information.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="leader-profile-header">
+
+                        <div class="leader-profile-avatar">
+                            TL
+                        </div>
+
+                        <div>
+                            <h2 id="profileName">Team Leader</h2>
+                            <p>Team Leader Account</p>
+                        </div>
+
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Account ID</span>
+                        <strong id="profileUserId">-</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Role</span>
+                        <strong>Team Leader</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Assigned Team</span>
+                        <strong id="profileTeam">-</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Branch</span>
+                        <strong id="profileBranch">-</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Project Location</span>
+                        <strong id="profileLocation">-</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Select Team Modal -->
+<dialog id="selectTeamModal" class="select-team-modal" aria-labelledby="selectTeamTitle">
+    <div class="select-team-header">
+        <h2 id="selectTeamTitle">Select Team</h2>
+        <button type="button" id="closeSelectTeamModal" aria-label="Close">&times;</button>
+    </div>
+    <p>Select your team to start scanning tools.</p>
+    <label for="previewTeam">Team</label>
+    <select id="previewTeam">
+        <option value="">Select Team</option>
+    </select>
+    <p id="selectTeamStatus" role="status" hidden></p>
+    <button type="button" id="cancelSelectTeam" class="secondary-button">Cancel</button>
+</dialog>
+
+<!-- ZXing Camera Scanner -->
+<script src="/vendor/zxing-browser.min.js"></script>
+
+<!-- Team Leader Frontend -->
+<script type="module" src="/js/team-leader.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!-- Add and Edit Branch Modal -->
+<dialog id="branchModal" class="modal">
+
+    <div class="modal-header">
+        <h2 id="branchModalTitle">Add Branch</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeBranchModal"
+                aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <form id="branchForm" class="form-grid">
+
+        <!-- Branch Code -->
+        <div class="form-group full-width">
+            <label for="branchCode">Branch Code</label>
+
+            <input type="text"
+                   id="branchCode"
+                   placeholder="e.g. BR-001"
+                   maxlength="30"
+                   required>
+        </div>
+
+        <!-- Branch Name -->
+        <div class="form-group full-width">
+            <label for="branchName">Branch Name</label>
+
+            <input type="text"
+                   id="branchName"
+                   placeholder="Enter branch name"
+                   maxlength="100"
+                   required>
+        </div>
+
+        <!-- Branch Address -->
+        <div class="form-group full-width">
+            <label for="branchAddress">Branch Address</label>
+
+            <textarea id="branchAddress"
+                      rows="4"
+                      maxlength="500"
+                      placeholder="Enter branch address"></textarea>
+        </div>
+
+        <!-- Modal Buttons -->
+        <div class="modal-footer full-width">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelBranch">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="primary-button"
+                    id="saveBranchButton">
+                Save Branch
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- View Branch Details Modal -->
+<dialog id="viewBranchModal" class="modal branch-details-modal">
+
+    <div class="modal-header">
+
+        <h2>Branch Details</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeViewBranch"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="branch-details-content">
+
+        <div class="branch-information">
+
+            <div class="branch-detail-field">
+                <label>Branch Code</label>
+                <p id="viewBranchCode">—</p>
+            </div>
+
+            <div class="branch-detail-field">
+                <label>Branch Name</label>
+                <p id="viewBranchName">—</p>
+            </div>
+
+            <div class="branch-detail-field">
+                <label>Branch Address</label>
+                <p id="viewBranchAddress">—</p>
+            </div>
+
+            <div class="branch-detail-field">
+                <label>Branch Administrator</label>
+                <p id="viewBranchAdmin">Unassigned</p>
+            </div>
+
+            <div class="branch-detail-field">
+                <label>Status</label>
+                <p id="viewBranchStatus">—</p>
+            </div>
+
+        </div>
+
+        <!-- Assigned Teams -->
+        <h3>Assigned Teams</h3>
+
+        <div class="table-wrapper">
+
+            <table class="branch-table">
+
+                <thead>
+                    <tr>
+                        <th>Team Name</th>
+                        <th>Team Leader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="branchTeamsTable">
+                    <tr>
+                        <td colspan="2" class="empty-state">
+                            No assigned teams.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Assigned Locations -->
+        <h3>Assigned Locations</h3>
+
+        <div class="table-wrapper">
+
+            <table class="branch-table">
+
+                <thead>
+                    <tr>
+                        <th>Location Name</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody id="branchLocationsTable">
+                    <tr>
+                        <td colspan="2" class="empty-state">
+                            No assigned locations.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="secondary-button"
+                id="closeBranchDetails">
+            Close
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- Branch Status Confirmation Modal -->
+<dialog id="branchStatusModal" class="modal">
+
+    <div class="modal-header">
+
+        <h2 id="branchStatusTitle">Confirm Action</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeBranchStatus"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="branch-confirmation-content">
+
+        <p id="branchStatusMessage">
+            Are you sure you want to change this branch's status?
+        </p>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="secondary-button"
+                id="cancelBranchStatus">
+            Cancel
+        </button>
+
+        <button type="button"
+                class="primary-button"
+                id="confirmBranchStatus">
+            Confirm
+        </button>
+
+    </div>
+
+</dialog>

@@ -1,0 +1,1521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Admin | Electrical Inventory System</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/archive.css">
+    <link rel="stylesheet" href="/barcode.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- ========================================
+         SIDEBAR
+    ======================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">EI</div>
+
+            <div>
+                <h2>Electrical</h2>
+                <span>Inventory System</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active"
+                    data-page="inventory">
+                Inventory
+            </button>
+
+            <button class="nav-link"
+                    data-page="scanner">
+                Scan Barcode
+            </button>
+
+            <button class="nav-link"
+                    data-page="stock">
+                Stock In / Out
+            </button>
+
+            <button class="nav-link"
+                    data-page="teams">
+                Teams
+            </button>
+
+            <button class="nav-link"
+                    data-page="branches">
+                Branches
+            </button>
+
+            <button class="nav-link"
+                    data-page="locations">
+                Locations
+            </button>
+
+            <button class="nav-link"
+                    data-page="transactions">
+                Transaction Logs
+            </button>
+
+            <div class="menu-label">SYSTEM</div>
+
+            <!-- Archive Navigation -->
+
+            <button class="nav-link"
+                    data-page="archive">
+                Archive
+            </button>
+
+            <button class="nav-link"
+                    data-page="settings">
+                Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Electrical Inventory</span>
+            <small>Version 1.0.0</small>
+        </div>
+
+    </aside>
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button id="menuToggle"
+                        class="menu-toggle"
+                        aria-label="Toggle navigation">
+                    &#9776;
+                </button>
+
+                <h2 id="pageTitle">Inventory</h2>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Account</small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="page-container">
+
+            <!-- ========================================
+                 INVENTORY
+            ======================================== -->
+
+            <section id="inventory" class="page active">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Inventory</h1>
+
+                        <p>
+                            Manage registered electrical tools
+                            and barcodes.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="addItemButton">
+                        + Add Tool
+                    </button>
+
+                </div>
+
+                <!-- Search and Filters -->
+
+                <div class="panel registered-tools-toolbar">
+
+                    <div class="toolbar">
+
+                        <input type="search"
+                               id="inventorySearch"
+                               placeholder="Search tool name, code, or barcode..."
+                               aria-label="Search inventory"
+                               autocomplete="off">
+
+                        <!-- Mobile Filter Icon -->
+
+                        <button type="button"
+                                id="inventoryFilterToggle"
+                                aria-label="Inventory filters"
+                                aria-expanded="false"
+                                aria-controls="inventoryFilterPanel">
+
+                            <svg width="22"
+                                 height="22"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 aria-hidden="true">
+
+                                <path d="M4 6h16M4 12h16M4 18h16"/>
+
+                                <circle cx="8"
+                                        cy="6"
+                                        r="2"
+                                        fill="white"/>
+
+                                <circle cx="16"
+                                        cy="12"
+                                        r="2"
+                                        fill="white"/>
+
+                                <circle cx="10"
+                                        cy="18"
+                                        r="2"
+                                        fill="white"/>
+
+                            </svg>
+
+                        </button>
+
+                        <!-- Filter Panel -->
+
+                        <div id="inventoryFilterPanel"
+                             class="inventory-filter-panel">
+
+                            <select id="categoryFilter"
+                                    aria-label="Filter category">
+
+                                <option value="">
+                                    All Categories
+                                </option>
+
+                                <option value="HIGH">
+                                    High Value
+                                </option>
+
+                                <option value="LOW">
+                                    Low Value
+                                </option>
+
+                            </select>
+
+                            <select id="itemStatusFilter"
+                                    aria-label="Filter status">
+
+                                <option value="">
+                                    All Statuses
+                                </option>
+
+                                <option value="1">
+                                    Active
+                                </option>
+
+                                <option value="0">
+                                    Inactive
+                                </option>
+
+                            </select>
+
+                            <div class="inventory-filter-actions">
+
+                                <button type="button"
+                                        id="inventoryFilterReset"
+                                        class="secondary-button">
+                                    Reset
+                                </button>
+
+                                <button type="button"
+                                        id="inventoryFilterApply"
+                                        class="primary-button">
+                                    Apply Filters
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Hidden Tracking Filter -->
+
+                        <select id="trackingFilter" hidden>
+
+                            <option value="">
+                                All Tracking Types
+                            </option>
+
+                            <option value="QUANTITY">
+                                Quantity
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Inventory Counter -->
+
+                <div class="registered-tools-summary">
+
+                    <span id="registeredToolsCount">
+                        Loading inventory...
+                    </span>
+
+                </div>
+
+                <!-- Inventory Cards -->
+
+                <div id="registeredToolsGrid"
+                     class="registered-tools-grid"
+                     aria-live="polite">
+
+                    <div class="registered-tools-empty">
+                        Loading registered tools...
+                    </div>
+
+                </div>
+
+                <!-- Frontend Compatibility -->
+
+                <div hidden>
+                    <table>
+                        <tbody id="inventoryTable"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 BARCODE SCANNER
+            ======================================== -->
+
+            <section id="scanner" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Barcode Scanner</h1>
+
+                        <p>
+                            Scan electrical tools and monitor
+                            inventory quantities.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="barcodeContainer">
+
+                    <div class="panel">
+                        Loading barcode scanner...
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 STOCK MANAGEMENT
+            ======================================== -->
+
+            <section id="stock" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Stock In / Out</h1>
+
+                        <p>
+                            Manage incoming and outgoing
+                            inventory stock.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="empty-state">
+                        Stock management integration is pending.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 TEAM MANAGEMENT
+            ======================================== -->
+
+            <section id="teams" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Team Management</h1>
+
+                        <p>
+                            Manage teams, assigned team leaders,
+                            project locations, and electrical tools.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="addTeamButton">
+                        + Add Team
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar team-toolbar">
+
+                        <div class="team-search-container">
+
+                            <input type="search"
+                                   id="teamSearch"
+                                   placeholder="Search team, leader, or location..."
+                                   aria-label="Search teams">
+
+                        </div>
+
+                        <div class="team-filter-container">
+
+                            <select id="teamBranchFilter"
+                                    aria-label="Filter by branch">
+
+                                <option value="">
+                                    All Branches
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="team-management-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Team Name</th>
+                                    <th>Branch</th>
+                                    <th>Team Leader</th>
+                                    <th>Location</th>
+                                    <th>Assigned Tools</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="teamsTable">
+
+                                <tr>
+                                    <td colspan="6"
+                                        class="empty-state">
+                                        No teams available.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 BRANCH MANAGEMENT
+            ======================================== -->
+
+            <section id="branches" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Branch Management</h1>
+
+                        <p>
+                            Manage and monitor company branches,
+                            administrators, teams, and locations.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="addBranchButton">
+                        + Add Branch
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <input type="search"
+                               id="branchSearch"
+                               placeholder="Search branch..."
+                               aria-label="Search branches"
+                               autocomplete="off">
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Branch Code</th>
+                                    <th>Branch Name</th>
+                                    <th>Administrator</th>
+                                    <th>Teams</th>
+                                    <th>Locations</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="branchesTable">
+
+                                <tr>
+                                    <td colspan="7"
+                                        class="empty-state">
+                                        No branches available.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 LOCATION MANAGEMENT
+            ======================================== -->
+
+            <section id="locations" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Location Management</h1>
+
+                        <p>
+                            Monitor branches, project locations,
+                            teams, team leaders, and electrical tools.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="addLocationButton">
+                        + Add Location
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar location-toolbar">
+
+                        <div class="location-search-container">
+
+                            <input type="search"
+                                   id="locationSearch"
+                                   placeholder="Search location, team, leader, or tool..."
+                                   aria-label="Search locations"
+                                   autocomplete="off">
+
+                        </div>
+
+                        <div class="location-filter-container">
+
+                            <select id="locationBranchFilter"
+                                    aria-label="Filter locations by branch">
+
+                                <option value="">
+                                    All Branches
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="location-management-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Location</th>
+                                    <th>Branch</th>
+                                    <th>Team</th>
+                                    <th>Team Leader</th>
+                                    <th>Tools</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="locationsTable">
+
+                                <tr>
+                                    <td colspan="6"
+                                        class="empty-state">
+                                        No locations available.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 TRANSACTION LOGS
+            ======================================== -->
+
+            <section id="transactions" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Transaction Logs</h1>
+
+                        <p>
+                            Monitor inventory movement history.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <input type="search"
+                               id="transactionSearch"
+                               placeholder="Search transactions..."
+                               aria-label="Search transactions">
+
+                        <select id="transactionFilter"
+                                aria-label="Filter transactions">
+
+                            <option value="">
+                                All Transactions
+                            </option>
+
+                            <option value="STOCK_IN">
+                                Stock In
+                            </option>
+
+                            <option value="STOCK_OUT">
+                                Stock Out
+                            </option>
+
+                            <option value="BORROW">
+                                Borrow
+                            </option>
+
+                            <option value="RETURN">
+                                Return
+                            </option>
+
+                            <option value="TRANSFER">
+                                Transfer
+                            </option>
+
+                            <option value="ADJUSTMENT_IN">
+                                Adjustment In
+                            </option>
+
+                            <option value="ADJUSTMENT_OUT">
+                                Adjustment Out
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Item</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Team</th>
+                                    <th>Performed By</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionTable">
+
+                                <tr>
+                                    <td colspan="7"
+                                        class="empty-state">
+                                        No transaction records.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 ARCHIVE MANAGEMENT
+            ======================================== -->
+
+            <section id="archive" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Archive</h1>
+
+                        <p>
+                            View and restore deleted electrical tools.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="refreshArchiveButton">
+
+                        <svg width="16"
+                             height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <path d="M20 11a8 8 0 1 0-2 6"/>
+
+                            <path d="M20 4v7h-7"/>
+
+                        </svg>
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+                <!-- Archive Information -->
+
+                <div class="archive-notice">
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="M12 11v5"/>
+
+                        <path d="M12 8h.01"/>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>Archived Tools</strong>
+
+                        <p>
+                            Deleted tools are stored here.
+                            Their original stock, barcode, and
+                            transaction history are preserved.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="panel archive-panel">
+
+                    <!-- Archive Search -->
+
+                    <div class="toolbar archive-toolbar">
+
+                        <input type="search"
+                               id="archiveSearch"
+                               placeholder="Search tool name, code, or barcode..."
+                               aria-label="Search archived tools"
+                               autocomplete="off">
+
+                        <select id="archiveCategoryFilter"
+                                aria-label="Filter archived tools">
+
+                            <option value="">
+                                All Categories
+                            </option>
+
+                            <option value="HIGH">
+                                High Value
+                            </option>
+
+                            <option value="LOW">
+                                Low Value
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Archive Counter -->
+
+                    <div class="archive-summary">
+
+                        <span id="archiveCount"
+                              aria-live="polite">
+                            Loading archived tools...
+                        </span>
+
+                    </div>
+
+                    <!-- Archive Table -->
+
+                    <div class="table-wrapper">
+
+                        <table class="archive-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Date Deleted</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="archiveTable"
+                                   aria-live="polite">
+
+                                <tr>
+
+                                    <td colspan="5"
+                                        class="empty-state">
+
+                                        Loading archived tools...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 SETTINGS
+            ======================================== -->
+
+            <section id="settings" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>System Settings</h1>
+
+                        <p>View system configuration.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>System Information</h3>
+
+                    <div class="setting-row">
+                        <span>System Name</span>
+                        <strong>
+                            Electrical Inventory System
+                        </strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Database</span>
+                        <strong>SQLite</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Backend</span>
+                        <strong>Node.js / TypeScript</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Version</span>
+                        <strong>1.0.0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ========================================
+     ADD / EDIT TOOL MODAL
+======================================== -->
+
+<dialog id="addItemModal"
+        class="modal"
+        aria-labelledby="itemModalTitle">
+
+    <div class="modal-header">
+
+        <h2 id="itemModalTitle">Add Tool</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeItemModal"
+                aria-label="Close">
+
+            &times;
+
+        </button>
+
+    </div>
+
+    <form id="addItemForm" class="form-grid">
+
+        <!-- Tool Picture -->
+
+        <div class="form-group full-width">
+
+            <label for="itemImage">Tool Picture</label>
+
+            <div class="tool-image-upload">
+
+                <div class="tool-image-preview">
+
+                    <img id="itemImagePreview"
+                         alt="Tool picture preview"
+                         hidden>
+
+                    <div id="itemImagePlaceholder"
+                         class="tool-image-placeholder">
+
+                        <svg width="48"
+                             height="48"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             aria-hidden="true">
+
+                            <rect x="3"
+                                  y="3"
+                                  width="18"
+                                  height="18"
+                                  rx="2"/>
+
+                            <circle cx="8.5"
+                                    cy="8.5"
+                                    r="1.5"/>
+
+                            <path d="m21 15-5-5L5 21"/>
+
+                        </svg>
+
+                        <span>No picture selected</span>
+
+                    </div>
+
+                </div>
+
+                <div class="tool-image-controls">
+
+                    <input type="file"
+                           id="itemImage"
+                           accept="image/jpeg,image/png,image/webp"
+                           disabled>
+
+                    <button type="button"
+                            id="removeItemImage"
+                            class="secondary-button"
+                            hidden>
+
+                        Remove Picture
+
+                    </button>
+
+                </div>
+
+                <small>
+                    Supported formats: JPG, PNG, and WEBP.
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- Tool Code -->
+
+        <div class="form-group">
+
+            <label for="itemCode">Tool Code</label>
+
+            <input type="text"
+                   id="itemCode"
+                   placeholder="Enter tool code"
+                   maxlength="100"
+                   required>
+
+        </div>
+
+        <!-- Tool Name -->
+
+        <div class="form-group">
+
+            <label for="itemName">Tool Name</label>
+
+            <input type="text"
+                   id="itemName"
+                   placeholder="Enter tool name"
+                   maxlength="150"
+                   required>
+
+        </div>
+
+        <!-- Value Category -->
+
+        <div class="form-group">
+
+            <label for="valueCategory">
+                Value Category
+            </label>
+
+            <select id="valueCategory" required>
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="HIGH">
+                    High Value
+                </option>
+
+                <option value="LOW">
+                    Low Value
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Automatic Quantity Tracking -->
+
+        <input type="hidden"
+               id="trackingType"
+               value="QUANTITY">
+
+        <!-- Unit of Measurement -->
+
+        <div class="form-group">
+
+            <label for="itemUnit">
+                Unit of Measurement
+            </label>
+
+            <input type="text"
+                   id="itemUnit"
+                   placeholder="e.g. pcs, box"
+                   maxlength="30"
+                   autocomplete="off"
+                   required>
+
+        </div>
+
+        <!-- Stock -->
+
+        <div class="form-group">
+
+            <label for="itemStock">Stock</label>
+
+            <input type="number"
+                   id="itemStock"
+                   placeholder="Enter stock"
+                   min="0"
+                   step="1"
+                   value="0"
+                   required>
+
+            <small>
+                Stock at the selected location.
+            </small>
+
+        </div>
+
+        <!-- Stock Location -->
+
+        <div class="form-group">
+
+            <label for="itemStockLocation">
+                Stock Location
+            </label>
+
+            <select id="itemStockLocation">
+
+                <option value="">
+                    Select Location
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Barcode -->
+
+        <div class="form-group full-width">
+
+            <label for="itemBarcode">Barcode</label>
+
+            <div class="input-group">
+
+                <input type="text"
+                       id="itemBarcode"
+                       maxlength="200"
+                       placeholder="Enter or generate barcode">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="generateBarcode">
+
+                    Generate
+
+                </button>
+
+            </div>
+
+            <small>
+                Each tool type has one unique barcode.
+                Identical tools share the same barcode.
+            </small>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="form-group full-width">
+
+            <label for="itemDescription">
+                Description
+            </label>
+
+            <textarea id="itemDescription"
+                      rows="3"
+                      maxlength="1000"
+                      placeholder="Enter tool description"></textarea>
+
+        </div>
+
+        <!-- Modal Buttons -->
+
+        <div class="modal-footer full-width">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelItem">
+
+                Cancel
+
+            </button>
+
+            <button type="submit"
+                    class="primary-button"
+                    id="saveItemButton">
+
+                Save Tool
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- ========================================
+     MODERN DELETE TOOL MODAL
+======================================== -->
+
+<dialog id="deleteItemModal"
+        class="archive-confirm-modal delete-confirm-modal"
+        aria-labelledby="deleteItemTitle"
+        aria-describedby="deleteItemDescription">
+
+    <div class="archive-modal-top">
+
+        <div class="archive-modal-icon delete-modal-icon">
+
+            <svg width="25"
+                 height="25"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 6h18"/>
+
+                <path d="M8 6V4h8v2"/>
+
+                <path d="M19 6l-1 14H6L5 6"/>
+
+                <path d="M10 10v6M14 10v6"/>
+
+            </svg>
+
+        </div>
+
+        <button type="button"
+                class="archive-modal-close"
+                id="closeDeleteItemModal"
+                aria-label="Close deletion confirmation">
+
+            &times;
+
+        </button>
+
+    </div>
+
+    <h2 id="deleteItemTitle">
+        Delete tool?
+    </h2>
+
+    <p id="deleteItemDescription"
+       class="archive-modal-description">
+
+        This tool will be moved to the Archive.
+        You can restore it at any time.
+
+    </p>
+
+    <!-- Selected Tool Information -->
+
+    <div class="archive-tool-preview">
+
+        <strong id="deleteItemName">
+            Tool Name
+        </strong>
+
+        <span id="deleteItemCode">
+            Tool Code
+        </span>
+
+        <span id="deleteItemCategory">
+            Category
+        </span>
+
+        <div class="archive-preview-stock">
+
+            <span>Stock</span>
+
+            <strong id="deleteItemStock">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+    <!-- Deletion Information -->
+
+    <div class="archive-modal-notice">
+
+        <svg width="18"
+             height="18"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             aria-hidden="true">
+
+            <circle cx="12" cy="12" r="9"/>
+
+            <path d="M12 11v5M12 8h.01"/>
+
+        </svg>
+
+        <span>
+            Stock, barcode, and transaction history
+            will be preserved.
+        </span>
+
+    </div>
+
+    <!-- Validation Message -->
+
+    <div id="deleteItemError"
+         class="archive-modal-error"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- Delete Confirmation Buttons -->
+
+    <div class="archive-modal-actions">
+
+        <button type="button"
+                class="secondary-button"
+                id="cancelDeleteItem"
+                autofocus>
+
+            Cancel
+
+        </button>
+
+        <button type="button"
+                class="archive-delete-button"
+                id="confirmDeleteItem">
+
+            Delete Tool
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- ========================================
+     MODERN RESTORE TOOL MODAL
+======================================== -->
+
+<dialog id="restoreItemModal"
+        class="archive-confirm-modal restore-confirm-modal"
+        aria-labelledby="restoreItemTitle"
+        aria-describedby="restoreItemDescription">
+
+    <div class="archive-modal-top">
+
+        <div class="archive-modal-icon restore-modal-icon">
+
+            <svg width="25"
+                 height="25"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3"
+                      y="3"
+                      width="18"
+                      height="5"
+                      rx="1"/>
+
+                <path d="M5 8v12h14V8"/>
+
+                <path d="M12 17v-6"/>
+
+                <path d="m9 14 3-3 3 3"/>
+
+            </svg>
+
+        </div>
+
+        <button type="button"
+                class="archive-modal-close"
+                id="closeRestoreItemModal"
+                aria-label="Close restoration confirmation">
+
+            &times;
+
+        </button>
+
+    </div>
+
+    <h2 id="restoreItemTitle">
+        Restore tool?
+    </h2>
+
+    <p id="restoreItemDescription"
+       class="archive-modal-description">
+
+        This tool will be returned to your active inventory.
+
+    </p>
+
+    <!-- Selected Archived Tool -->
+
+    <div class="archive-tool-preview">
+
+        <strong id="restoreItemName">
+            Tool Name
+        </strong>
+
+        <span id="restoreItemCode">
+            Tool Code
+        </span>
+
+        <span id="restoreItemCategory">
+            Category
+        </span>
+
+        <div class="archive-preview-stock">
+
+            <span>Stock</span>
+
+            <strong id="restoreItemStock">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+    <!-- Restoration Information -->
+
+    <div class="archive-modal-notice">
+
+        <svg width="18"
+             height="18"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             aria-hidden="true">
+
+            <circle cx="12" cy="12" r="9"/>
+
+            <path d="M12 11v5M12 8h.01"/>
+
+        </svg>
+
+        <span>
+            The original barcode, stock, and transaction
+            history will be retained.
+        </span>
+
+    </div>
+
+    <!-- Validation Message -->
+
+    <div id="restoreItemError"
+         class="archive-modal-error"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- Restore Confirmation Buttons -->
+
+    <div class="archive-modal-actions">
+
+        <button type="button"
+                class="secondary-button"
+                id="cancelRestoreItem"
+                autofocus>
+
+            Cancel
+
+        </button>
+
+        <button type="button"
+                class="archive-restore-button"
+                id="confirmRestoreItem">
+
+            Restore Tool
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- ZXing Barcode Scanner Library -->
+
+<script src="/vendor/zxing-browser.min.js"></script>
+
+<!-- JsBarcode Library -->
+
+<script src="/vendor/JsBarcode.all.min.js"></script>
+
+<!-- Admin Frontend Controller -->
+
+<script type="module" src="/js/admin.js"></script>
+
+</body>
+</html>

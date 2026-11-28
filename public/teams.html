@@ -1,0 +1,296 @@
+<!-- Add and Edit Team Modal -->
+<dialog id="teamModal" class="modal">
+
+    <div class="modal-header">
+        <h2 id="teamModalTitle">Add Team</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeTeamModal"
+                aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <form id="teamForm" class="form-grid">
+
+        <div class="form-group full-width">
+            <label for="teamName">Team Name</label>
+
+            <input type="text"
+                   id="teamName"
+                   maxlength="100"
+                   placeholder="Enter team name"
+                   required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="teamBranch">Branch</label>
+
+            <select id="teamBranch" required>
+                <option value="">Select Branch</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Team Leader</label>
+
+            <input type="text"
+                   value="Unassigned"
+                   disabled>
+
+            <small>
+                Team leader accounts will be connected
+                to the existing company website.
+            </small>
+        </div>
+
+        <div class="modal-footer full-width">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelTeam">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="primary-button"
+                    id="saveTeamButton">
+                Save Team
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- View Team Details Modal -->
+<dialog id="viewTeamModal" class="modal team-details-modal">
+
+    <div class="modal-header">
+
+        <h2>Team Details</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeViewTeam"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="team-details-content">
+
+        <div class="team-information">
+
+            <div class="team-detail-field">
+                <label>Team Name</label>
+                <p id="viewTeamName">—</p>
+            </div>
+
+            <div class="team-detail-field">
+                <label>Branch</label>
+                <p id="viewTeamBranch">—</p>
+            </div>
+
+            <div class="team-detail-field">
+                <label>Team Leader</label>
+                <p id="viewTeamLeader">Unassigned</p>
+            </div>
+
+            <div class="team-detail-field">
+                <label>Assigned Location</label>
+                <p id="viewTeamLocation">Unassigned</p>
+            </div>
+
+        </div>
+
+        <!-- Individually Tracked Tools -->
+        <h3>Individually Tracked Tools</h3>
+
+        <div class="table-wrapper">
+
+            <table class="team-table">
+
+                <thead>
+                    <tr>
+                        <th>Asset Code</th>
+                        <th>Tool Name</th>
+                        <th>Category</th>
+                        <th>Condition</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamIndividualToolsTable">
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No assigned tools.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Quantity Tracked Tools -->
+        <h3>Quantity-Tracked Tools</h3>
+
+        <div class="table-wrapper">
+
+            <table class="team-table">
+
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamQuantityToolsTable">
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No assigned items.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="secondary-button"
+                id="closeTeamDetails">
+            Close
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- Assign Team Location Modal -->
+<dialog id="teamLocationModal" class="modal">
+
+    <div class="modal-header">
+
+        <h2>Assign Location</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeTeamLocation"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="teamLocationForm" class="form-grid">
+
+        <div class="form-group full-width">
+
+            <label>Team Name</label>
+
+            <input type="text"
+                   id="locationTeamName"
+                   readonly>
+
+        </div>
+
+        <div class="form-group full-width">
+
+            <label for="teamLocation">
+                Project Location
+            </label>
+
+            <select id="teamLocation" required>
+                <option value="">Select Location</option>
+            </select>
+
+            <small>
+                Only locations belonging to the same
+                branch can be assigned.
+            </small>
+
+        </div>
+
+        <div class="modal-footer full-width">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelTeamLocation">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="primary-button"
+                    id="saveTeamLocation">
+                Assign Location
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- Delete Team Confirmation Modal -->
+<dialog id="deleteTeamModal" class="modal">
+
+    <div class="modal-header">
+
+        <h2>Delete Team</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeDeleteTeam"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="team-confirmation-content">
+
+        <p id="deleteTeamMessage">
+            Are you sure you want to delete this team?
+        </p>
+
+        <small>
+            Teams with assigned tools or transaction
+            history cannot be deleted.
+        </small>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="secondary-button"
+                id="cancelDeleteTeam">
+            Cancel
+        </button>
+
+        <button type="button"
+                class="primary-button"
+                id="confirmDeleteTeam">
+            Delete Team
+        </button>
+
+    </div>
+
+</dialog>

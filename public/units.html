@@ -1,0 +1,57 @@
+
+<!-- Add Unit Modal -->
+<dialog id="addUnitModal" class="modal">
+
+    <div class="modal-header">
+        <h2>Add Unit</h2>
+
+        <button type="button"
+                class="close-button"
+                id="closeUnitModal"
+                aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <form id="addUnitForm" class="form-grid">
+
+        <div class="form-group full-width">
+            <label for="unitName">Unit Name</label>
+
+            <input type="text"
+                   id="unitName"
+                   name="name"
+                   placeholder="e.g. Piece, Meter, Box"
+                   required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="unitAbbreviation">
+                Abbreviation
+            </label>
+
+            <input type="text"
+                   id="unitAbbreviation"
+                   name="abbreviation"
+                   placeholder="e.g. pcs, m, box"
+                   required>
+        </div>
+
+        <div class="modal-footer full-width">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelUnit">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="primary-button">
+                Save Unit
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>

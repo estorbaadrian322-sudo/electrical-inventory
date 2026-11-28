@@ -1,0 +1,765 @@
+
+/* =========================================
+   ELECTRICAL INVENTORY MANAGEMENT SYSTEM
+   Archive and Restore Styles
+========================================= */
+
+/* =========================================
+   ARCHIVE INFORMATION
+========================================= */
+
+.archive-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    color: #525252;
+}
+
+.archive-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.archive-notice strong {
+    display: block;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.archive-notice p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #737373;
+}
+
+/* =========================================
+   ARCHIVE PANEL
+========================================= */
+
+.archive-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.archive-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.archive-toolbar input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+}
+
+.archive-toolbar select {
+    width: 170px;
+    min-height: 42px;
+}
+
+.archive-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.archive-summary span {
+    color: #737373;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* =========================================
+   ARCHIVE TABLE
+========================================= */
+
+.archive-panel .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.archive-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.archive-table thead {
+    background: #f5f5f5;
+}
+
+.archive-table th {
+    padding: 14px 16px;
+    color: #525252;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.archive-table td {
+    padding: 16px;
+    color: #333333;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.archive-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.archive-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.archive-tool-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.archive-tool-name strong {
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.archive-tool-name small {
+    color: #737373;
+    font-size: 11px;
+}
+
+.archive-stock {
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.archive-date {
+    color: #737373;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   ARCHIVE CATEGORY
+========================================= */
+
+.archive-category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.archive-category.high {
+    background: #262626;
+    color: #ffffff;
+}
+
+.archive-category.low {
+    background: #eeeeee;
+    color: #525252;
+}
+
+/* =========================================
+   TABLE RESTORE BUTTON
+========================================= */
+
+.archive-restore-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #ffffff;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.archive-restore-action:hover {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.archive-restore-action svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   EMPTY ARCHIVE
+========================================= */
+
+.archive-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 45px 20px;
+    text-align: center;
+    white-space: normal;
+}
+
+.archive-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+    background: #f5f5f5;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    color: #737373;
+}
+
+.archive-empty-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.archive-empty h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #262626;
+}
+
+.archive-empty p {
+    max-width: 320px;
+    color: #737373;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   MODERN CONFIRMATION MODALS
+========================================= */
+
+dialog.archive-confirm-modal {
+    position: fixed;
+    inset: 0;
+    width: min(420px, calc(100% - 32px));
+    max-width: 420px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 24px;
+    background: #ffffff;
+    color: #171717;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+
+dialog.archive-confirm-modal[open] {
+    animation: archiveModalEnter 0.2s ease-out;
+}
+
+dialog.archive-confirm-modal::backdrop {
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+@keyframes archiveModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.archive-modal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.archive-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.delete-modal-icon {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.restore-modal-icon {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #dcfce7;
+}
+
+.archive-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: #737373;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.archive-modal-close:hover {
+    background: #f5f5f5;
+    color: #171717;
+}
+
+.archive-confirm-modal h2 {
+    margin: 0 0 8px;
+    color: #171717;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+.archive-modal-description {
+    margin-bottom: 20px;
+    color: #737373;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SELECTED TOOL PREVIEW
+========================================= */
+
+.archive-tool-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.archive-tool-preview > strong {
+    color: #171717;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.archive-tool-preview > span {
+    color: #737373;
+    font-size: 12px;
+}
+
+.archive-preview-stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.archive-preview-stock span {
+    color: #737373;
+    font-size: 12px;
+}
+
+.archive-preview-stock strong {
+    color: #171717;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   MODAL INFORMATION
+========================================= */
+
+.archive-modal-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #737373;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.archive-modal-notice svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* =========================================
+   VALIDATION ERROR
+========================================= */
+
+.archive-modal-error {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.archive-modal-error[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   MODAL ACTION BUTTONS
+========================================= */
+
+.archive-modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.archive-modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.archive-modal-actions .secondary-button {
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #d4d4d4;
+}
+
+.archive-modal-actions .secondary-button:hover {
+    background: #f5f5f5;
+}
+
+/* Delete Button */
+
+.archive-delete-button {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+.archive-delete-button:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* Restore Button */
+
+.archive-restore-button {
+    background: #16a34a;
+    color: #ffffff;
+    border: 1px solid #16a34a;
+}
+
+.archive-restore-button:hover {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+/* =========================================
+   DISABLED AND LOADING STATES
+========================================= */
+
+.archive-confirm-modal button:disabled,
+.archive-restore-action:disabled,
+#refreshArchiveButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.archive-confirm-modal button:disabled:hover {
+    filter: none;
+}
+
+.archive-loading-spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: archiveSpinner 0.7s linear infinite;
+}
+
+@keyframes archiveSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.archive-confirm-modal button:focus-visible,
+.archive-restore-action:focus-visible {
+    outline: 2px solid #737373;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .archive-panel {
+        padding: 18px;
+    }
+
+    .archive-table th,
+    .archive-table td {
+        padding: 12px;
+    }
+
+    .archive-toolbar select {
+        width: 150px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   Android and iOS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    #archive .page-heading {
+        position: relative;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    #archive .page-heading > div {
+        min-width: 0;
+    }
+
+    #archive .page-heading h1 {
+        font-size: 22px;
+    }
+
+    #archive .page-heading p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    #refreshArchiveButton {
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+
+    #refreshArchiveButton svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .archive-notice {
+        padding: 14px;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .archive-notice strong {
+        font-size: 13px;
+    }
+
+    .archive-notice p {
+        font-size: 11px;
+    }
+
+    .archive-panel {
+        padding: 14px;
+    }
+
+    .archive-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .archive-toolbar input[type="search"],
+    .archive-toolbar select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .archive-summary span {
+        font-size: 11px;
+    }
+
+    .archive-table {
+        min-width: 560px;
+    }
+
+    .archive-table th,
+    .archive-table td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .archive-restore-action {
+        min-height: 44px;
+        font-size: 11px;
+    }
+
+    dialog.archive-confirm-modal {
+        width: calc(100% - 32px);
+        max-width: 400px;
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .archive-modal-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .archive-modal-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .archive-confirm-modal h2 {
+        font-size: 20px;
+    }
+
+    .archive-modal-description {
+        font-size: 12px;
+    }
+
+    .archive-tool-preview {
+        padding: 14px;
+    }
+
+    .archive-modal-actions {
+        gap: 10px;
+    }
+
+    .archive-modal-actions button {
+        min-height: 44px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+    dialog.archive-confirm-modal {
+        width: calc(100% - 24px);
+        padding: 16px;
+    }
+
+    .archive-modal-actions {
+        gap: 8px;
+    }
+
+    .archive-modal-actions button {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    .archive-panel {
+        padding: 10px;
+    }
+
+    #archive .page-heading h1 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    dialog.archive-confirm-modal[open] {
+        animation: none;
+    }
+
+    .archive-confirm-modal button,
+    .archive-restore-action {
+        transition: none;
+    }
+
+    .archive-loading-spinner {
+        animation: none;
+    }
+}
