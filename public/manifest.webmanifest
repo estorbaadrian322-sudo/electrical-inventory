@@ -1,0 +1,21 @@
+{
+    "id": "/",
+    "name": "Electrical Inventory Management System",
+    "short_name": "Electrical Inventory",
+    "description": "Manage and monitor electrical tools and inventory.",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#ffffff",
+    "theme_color": "#171717",
+    "lang": "en",
+    "icons": [
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

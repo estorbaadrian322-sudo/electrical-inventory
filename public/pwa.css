@@ -1,0 +1,221 @@
+/* ========================================
+   PWA INSTALLATION MODAL
+======================================== */
+
+#pwaInstallModal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(390px, calc(100% - 32px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 28px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #171717;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#pwaInstallModal:not([open]) {
+    display: none;
+}
+
+#pwaInstallModal::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.pwa-close-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #525252;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.pwa-close-button:hover {
+    background: #e5e5e5;
+}
+
+.pwa-install-header {
+    text-align: center;
+}
+
+.pwa-app-logo {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: #171717;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.pwa-install-header h2 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 5px;
+}
+
+.pwa-app-name {
+    font-size: 12px;
+    color: #737373;
+}
+
+.pwa-description {
+    margin: 16px 0 20px;
+    color: #525252;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.pwa-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid #eeeeee;
+    margin-bottom: 12px;
+}
+
+.pwa-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #333333;
+    font-size: 13px;
+}
+
+.pwa-feature svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #171717;
+}
+
+.pwa-install-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #171717;
+    border-radius: 9px;
+    background: #171717;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pwa-install-button:hover {
+    background: #333333;
+}
+
+.pwa-install-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.pwa-later-button {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 8px;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #737373;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pwa-later-button:hover {
+    color: #171717;
+}
+
+.pwa-instructions {
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #333333;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.pwa-instructions[hidden] {
+    display: none !important;
+}
+
+.pwa-instructions strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.pwa-instructions ol {
+    padding-left: 20px;
+}
+
+.pwa-instructions li {
+    margin-bottom: 5px;
+}
+
+html:has(#pwaInstallModal[open]) {
+    overflow: hidden;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    #pwaInstallModal {
+        width: calc(100% - 32px);
+        padding: 24px 20px 18px;
+        border-radius: 16px;
+    }
+
+    .pwa-app-logo {
+        width: 65px;
+        height: 65px;
+        font-size: 28px;
+    }
+
+    .pwa-install-header h2 {
+        font-size: 21px;
+    }
+
+    .pwa-description {
+        font-size: 12px;
+    }
+
+    .pwa-feature {
+        font-size: 12px;
+    }
+
+    .pwa-install-button {
+        min-height: 44px;
+    }
+}
