@@ -396,7 +396,16 @@ export async function initBarcode(options = {}) {
     closeButton.addEventListener("click", () => resetScanner(true));
     anotherButton.addEventListener("click", () => {
         resetScanner(true);
-        input.focus();
+        const start = container.querySelector("#startCameraButton");
+        const teamId = options.getTeamId?.();
+        if (options.getTeamId && (!Number.isSafeInteger(teamId) || Number(teamId) <= 0)) {
+            input.focus();
+            return;
+        }
+        if (start && !start.disabled)
+            start.click();
+        else
+            input.focus();
     });
     modal.addEventListener("cancel", event => {
         event.preventDefault();
@@ -436,6 +445,8 @@ export async function initBarcode(options = {}) {
                 throw new Error(data.message || "No item information available.");
             if (data.type !== "ITEM" || data.tracking_type !== "QUANTITY")
                 throw new Error("This barcode does not belong to a quantity-tracked item.");
+            if (data.data.barcode !== barcode)
+                throw new Error("Barcode does not match the registered tool. Please scan again.");
             stopButton?.click();
             renderBarcodeResult(result, data);
             toolActions.show(data);
@@ -474,6 +485,7 @@ export async function initBarcode(options = {}) {
     initCameraScanner((detectedBarcode) => {
         if (activeRequest || modal.open)
             return;
+        resetScanner();
         input.value = detectedBarcode;
         form.requestSubmit();
     });
