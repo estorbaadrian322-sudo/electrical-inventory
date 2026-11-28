@@ -357,9 +357,10 @@ export function initItems(): void {
         }
 
         // The original JsBarcode module width is 2 SVG units.
-        // Print each module at 0.254 mm (10 mil), without squeezing long codes.
-        const widthMm = sourceWidth * 0.127;
-        const heightMm = sourceHeight * 0.127;
+        // Prefer 0.33 mm modules; retain 0.254 mm for long existing codes.
+        const scale = sourceWidth * 0.165 + 6.4 <= 185 ? 0.165 : 0.127;
+        const widthMm = sourceWidth * scale;
+        const heightMm = sourceHeight * scale;
         const labelWidth = Math.max(60, widthMm + 6.4);
         if (labelWidth > 185) {
             showToast("Barcode is too long for this print layout. Use a larger label format.");
@@ -735,7 +736,10 @@ export function initItems(): void {
     ).addEventListener("click", () => {
 
         itemBarcode.value =
-            "EI-" + crypto.randomUUID().toUpperCase();
+            "EI-" + crypto.randomUUID()
+                .replace(/-/g, "")
+                .substring(0, 12)
+                .toUpperCase();
     });
 
     // ========================================

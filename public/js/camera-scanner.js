@@ -1,133 +1,288 @@
+// ========================================
+// CAMERA SCANNER
+// ========================================
+// ========================================
+// INITIALIZE CAMERA SCANNER
+// ========================================
 export function initCameraScanner(onDetected) {
     const video = document.querySelector("#barcodeCamera");
     const placeholder = document.getElementById("cameraPlaceholder");
     const start = document.querySelector("#startCameraButton");
     const stop = document.querySelector("#stopCameraButton");
     const status = document.getElementById("cameraStatus");
-    if (!video || !placeholder || !start || !stop || !status)
+    if (!video ||
+        !placeholder ||
+        !start ||
+        !stop ||
+        !status) {
+        console.error("Camera scanner elements are missing.");
         return;
+    }
     const library = window.ZXingBrowser;
-    if (!library || !window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-        status.textContent = !library ? "Barcode scanner library failed to load." : "Camera access requires HTTPS or localhost.";
+    if (!library) {
+        status.textContent =
+            "Barcode scanner library failed to load.";
         start.disabled = true;
         stop.disabled = true;
         return;
     }
+    if (!window.isSecureContext ||
+        !navigator.mediaDevices?.getUserMedia) {
+        status.textContent =
+            "Camera access requires HTTPS or localhost.";
+        start.disabled = true;
+        stop.disabled = true;
+        return;
+    }
+    // ========================================
+    // VIDEO SETTINGS
+    // ========================================
     video.autoplay = true;
     video.muted = true;
     video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
     let controls = null;
-    let starting = false, running = false, session = 0;
-    let last = "", count = 0, lastTime = 0;
-    const update = () => { start.disabled = starting || running; stop.disabled = !starting && !running; };
-    const release = () => {
+    let starting = false;
+    let running = false;
+    let detected = false;
+    let session = 0;
+    // ========================================
+    // UPDATE BUTTONS
+    // ========================================
+    function updateButtons() {
+        start.disabled =
+            starting || running;
+        stop.disabled =
+            !starting && !running;
+    }
+    // ========================================
+    // RELEASE CAMERA
+    // ========================================
+    function releaseCamera() {
         const stream = video.srcObject;
-        if (stream instanceof MediaStream)
-            stream.getTracks().forEach(track => track.stop());
+        if (stream instanceof MediaStream) {
+            stream.getTracks().forEach(track => {
+                track.stop();
+            });
+        }
         video.pause();
         video.srcObject = null;
         video.hidden = true;
         placeholder.hidden = false;
-    };
-    const halt = (message = "Camera stopped.") => {
+    }
+    // ========================================
+    // STOP CAMERA
+    // ========================================
+    function stopCamera(message = "Camera stopped.") {
         session++;
         running = false;
         try {
             controls?.stop();
         }
         catch (error) {
-            console.warn(error);
+            console.warn("Camera shutdown error:", error);
         }
         controls = null;
-        release();
+        releaseCamera();
         status.textContent = message;
-        update();
-    };
-    async function focusCamera() {
+        updateButtons();
+    }
+    // ========================================
+    // CONFIGURE AUTOFOCUS
+    // ========================================
+    async function configureFocus() {
         const stream = video.srcObject;
-        if (!(stream instanceof MediaStream))
+        if (!(stream instanceof MediaStream)) {
             return;
+        }
         const track = stream.getVideoTracks()[0];
-        if (!track || !track.getCapabilities)
+        if (!track ||
+            typeof track.getCapabilities !== "function") {
             return;
+        }
         try {
-            const caps = track.getCapabilities();
-            if (caps.focusMode?.includes("continuous")) {
-                const focus = { focusMode: "continuous" };
-                await track.applyConstraints({ advanced: [focus] });
+            const capabilities = track.getCapabilities();
+            if (capabilities.focusMode?.includes("continuous")) {
+                const focus = {
+                    focusMode: "continuous"
+                };
+                await track.applyConstraints({
+                    advanced: [focus]
+                });
+                console.log("Continuous autofocus enabled.");
             }
+            console.log("Camera settings:", track.getSettings());
         }
         catch (error) {
-            console.warn("Autofocus unavailable", error);
+            console.warn("Autofocus is unavailable:", error);
         }
     }
-    async function open() {
-        if (starting || running)
+    // ========================================
+    // CAMERA ERROR MESSAGE
+    // ========================================
+    function getCameraError(error) {
+        const name = error instanceof Error
+            ? error.name
+            : "";
+        switch (name) {
+            case "NotAllowedError":
+                return "Camera permission denied. Please allow camera access.";
+            case "NotFoundError":
+                return "No camera was found.";
+            case "NotReadableError":
+                return "Camera may be in use by another application.";
+            case "OverconstrainedError":
+                return "Requested camera settings are unavailable.";
+            case "SecurityError":
+                return "Camera access is blocked by browser security.";
+            default:
+                return "Unable to start the camera. Please try again.";
+        }
+    }
+    // ========================================
+    // VALIDATE DETECTED BARCODE
+    // ========================================
+    function isValidBarcode(barcode) {
+        if (!barcode) {
+            return false;
+        }
+        if (barcode.length > 200) {
+            return false;
+        }
+        if (/[\x00-\x1F\x7F]/.test(barcode)) {
+            return false;
+        }
+        return true;
+    }
+    // ========================================
+    // START CAMERA
+    // ========================================
+    async function startCamera() {
+        if (starting || running) {
             return;
-        const id = ++session;
+        }
+        const currentSession = ++session;
         starting = true;
-        last = "";
-        count = 0;
-        lastTime = 0;
-        update();
-        status.textContent = "Requesting camera access...";
+        detected = false;
+        updateButtons();
+        status.textContent =
+            "Requesting camera access...";
         video.hidden = false;
         placeholder.hidden = true;
         try {
             const reader = new library.BrowserMultiFormatReader();
-            const active = await reader.decodeFromConstraints({ audio: false, video: {
-                    facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 }
-                } }, video, (result, _error, current) => {
-                if (id !== session || !result)
-                    return;
-                const value = result.getText().trim();
-                if (!value || value.length > 200 || /[\x00-\x1F\x7F]/.test(value))
-                    return;
-                const now = Date.now();
-                count = value === last && now - lastTime <= 3000 ? count + 1 : 1;
-                last = value;
-                lastTime = now;
-                if (count < 2) {
-                    status.textContent = "Barcode detected. Hold steady...";
+            const activeControls = await reader.decodeFromConstraints({
+                audio: false,
+                video: {
+                    facingMode: {
+                        ideal: "environment"
+                    },
+                    width: {
+                        ideal: 1920
+                    },
+                    height: {
+                        ideal: 1080
+                    }
+                }
+            }, video, (result, _error, scannerControls) => {
+                // Ignore old camera sessions.
+                if (currentSession !== session ||
+                    detected) {
                     return;
                 }
-                controls = current;
-                halt("Barcode confirmed. Searching inventory...");
-                onDetected(value);
+                // Continue scanning until
+                // ZXing successfully decodes.
+                if (!result) {
+                    return;
+                }
+                const barcode = result.getText().trim();
+                if (!isValidBarcode(barcode)) {
+                    return;
+                }
+                // Prevent duplicate detection.
+                detected = true;
+                controls = scannerControls;
+                console.log("Barcode detected:", barcode);
+                // Accept the first valid reading.
+                stopCamera("Barcode detected. Searching inventory...");
+                // Submit the actual barcode.
+                try {
+                    onDetected(barcode);
+                }
+                catch (error) {
+                    console.error("Barcode processing failed:", error);
+                    status.textContent =
+                        "Unable to process barcode. Please scan again.";
+                }
             });
-            if (id !== session) {
-                active.stop();
-                release();
+            // Prevent stopped camera sessions
+            // from reopening the scanner.
+            if (currentSession !== session) {
+                activeControls.stop();
+                releaseCamera();
                 return;
             }
-            controls = active;
+            controls = activeControls;
             running = true;
-            status.textContent = "Align the entire barcode and its white margins inside the camera frame.";
-            await focusCamera();
+            status.textContent =
+                "Position the entire barcode inside the camera frame.";
+            await configureFocus();
         }
         catch (error) {
-            if (id === session) {
-                const name = error instanceof Error ? error.name : "";
-                halt(name === "NotAllowedError" ? "Camera permission denied." : name === "NotFoundError" ? "No camera found." : name === "NotReadableError" ? "Camera may be in use by another application." : "Unable to start camera. Please try again.");
-                console.error(error);
+            if (currentSession === session) {
+                stopCamera(getCameraError(error));
+                console.error("Camera scanner error:", error);
             }
-            else
-                release();
+            else {
+                releaseCamera();
+            }
         }
         finally {
             starting = false;
-            update();
+            updateButtons();
         }
     }
-    start.addEventListener("click", () => { void open(); });
-    stop.addEventListener("click", () => halt());
-    document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => {
-        if (button.dataset.page !== "scanner" && (running || starting))
-            halt();
-    }));
-    document.addEventListener("visibilitychange", () => { if (document.hidden && (running || starting))
-        halt(); });
-    window.addEventListener("pagehide", () => halt());
-    status.textContent = "Click Start Camera to scan a barcode.";
-    update();
+    // ========================================
+    // CAMERA BUTTON EVENTS
+    // ========================================
+    start.addEventListener("click", () => {
+        void startCamera();
+    });
+    stop.addEventListener("click", () => {
+        stopCamera();
+    });
+    // ========================================
+    // STOP WHEN LEAVING SCANNER PAGE
+    // ========================================
+    document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => {
+            if (button.dataset.page !== "scanner" &&
+                (running || starting)) {
+                stopCamera();
+            }
+        });
+    });
+    // ========================================
+    // STOP WHEN SWITCHING TABS
+    // ========================================
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden &&
+            (running || starting)) {
+            stopCamera();
+        }
+    });
+    // ========================================
+    // STOP WHEN LEAVING WEBSITE
+    // ========================================
+    window.addEventListener("pagehide", () => {
+        stopCamera();
+    });
+    // ========================================
+    // SCANNER READY
+    // ========================================
+    status.textContent =
+        "Click Start Camera to scan a barcode.";
+    updateButtons();
+    console.log("Camera scanner initialized successfully.");
 }
