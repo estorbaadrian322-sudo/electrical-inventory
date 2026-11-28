@@ -346,21 +346,69 @@ export function initItems(): void {
 
     function printBarcode(item: InventoryItem, svg: SVGSVGElement): void {
         if (!item.barcode) return;
-        const printWindow = window.open("", "_blank", "width=900,height=500");
+
+        // Preserve the real CODE128 symbol, including its quiet zones.
+        const sourceWidth = parseFloat(svg.getAttribute("width") || "");
+        const sourceHeight = parseFloat(svg.getAttribute("height") || "");
+        if (!Number.isFinite(sourceWidth) || !Number.isFinite(sourceHeight) ||
+            sourceWidth <= 0 || sourceHeight <= 0) {
+            showToast("Barcode is not ready for printing.");
+            return;
+        }
+
+        // The original JsBarcode module width is 2 SVG units.
+        // Print each module at 0.254 mm (10 mil), without squeezing long codes.
+        const widthMm = sourceWidth * 0.127;
+        const heightMm = sourceHeight * 0.127;
+        const labelWidth = Math.max(60, widthMm + 6.4);
+        if (labelWidth > 185) {
+            showToast("Barcode is too long for this print layout. Use a larger label format.");
+            return;
+        }
+
+        const printWindow = window.open("", "_blank", "width=700,height=450");
         if (!printWindow) {
             showToast("Please allow pop-ups to print the barcode.");
             return;
         }
+
         const doc = printWindow.document;
         doc.title = "Print Tool Barcode";
         const style = doc.createElement("style");
-        style.textContent = "body{font:16px Arial,sans-serif;text-align:center;color:#000;background:#fff;margin:24px} h1{font-size:22px} svg{display:block;margin:12px auto;max-width:100%;height:auto} p{overflow-wrap:anywhere} @media print{body{margin:0}}";
+        style.textContent = `
+            @page { margin: 10mm; }
+            * { box-sizing: border-box; }
+            body { margin: 0; background: white; color: black; font-family: Arial, sans-serif; }
+            .label { width: ${labelWidth}mm; padding: 3mm; border: 0.2mm solid #888;
+                text-align: center; break-inside: avoid; }
+            .heading { font-size: 7pt; letter-spacing: 0.5pt; margin: 0 0 1.5mm; }
+            h1 { font-size: 11pt; margin: 0 0 1mm; overflow-wrap: anywhere; }
+            .meta { font-size: 8pt; margin: 0; overflow-wrap: anywhere; }
+            svg { display: block; margin: 0 auto; width: ${widthMm}mm; height: ${heightMm}mm; }
+            .code { font: 7pt monospace; margin: 0; overflow-wrap: anywhere; }
+            @media screen { body { padding: 16px; } }
+        `;
         doc.head.appendChild(style);
+
+        const label = doc.createElement("section");
+        label.className = "label";
+        const heading = doc.createElement("p");
+        heading.className = "heading";
+        heading.textContent = "ELECTRICAL INVENTORY";
         const name = doc.createElement("h1");
         name.textContent = item.item_name;
+        const meta = doc.createElement("p");
+        meta.className = "meta";
+        meta.textContent = `${item.item_code} | ${formatText(item.value_category)} Value`;
+        const printedSvg = doc.importNode(svg, true);
+        printedSvg.setAttribute("viewBox", `0 0 ${sourceWidth} ${sourceHeight}`);
+        printedSvg.setAttribute("width", `${widthMm}mm`);
+        printedSvg.setAttribute("height", `${heightMm}mm`);
         const code = doc.createElement("p");
+        code.className = "code";
         code.textContent = item.barcode;
-        doc.body.replaceChildren(name, doc.importNode(svg, true), code);
+        label.append(heading, name, meta, printedSvg, code);
+        doc.body.replaceChildren(label);
         printWindow.opener = null;
         printWindow.focus();
         printWindow.requestAnimationFrame(() => printWindow.print());
