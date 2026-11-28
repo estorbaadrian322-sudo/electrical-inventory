@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { demoAuth } from "../middleware/auth";
 import turso from "../database.turso";
 import type { Transaction } from "@libsql/client";
 
@@ -20,23 +21,30 @@ async function withRead<T>(operation: (tx: Transaction) => Promise<T>): Promise<
 
 
 // ========================================
-// LOCAL DEVELOPMENT PREVIEW
+// DEMO AUTHENTICATION AND LOCAL DEVELOPMENT PREVIEW
 // ========================================
 
 router.use((req, res, next) => {
+    res.setHeader("Cache-Control", "no-store");
 
-    if (
-        process.env.TEAM_LEADER_PREVIEW !== "true" ||
-        req.socket.remoteAddress !== "127.0.0.1"
-    ) {
-
-        return res.status(403).json({
-            message: "Team Leader authentication is required."
-        });
+    // Online requests must pass the centralized demo authentication.
+    if (process.env.VERCEL === "1") {
+        return demoAuth(req, res, next);
     }
 
-    res.setHeader("Cache-Control", "no-store");
-    next();
+    const previewEnabled = process.env.TEAM_LEADER_PREVIEW === "true";
+    const address = req.socket.remoteAddress;
+    const isLocal = address === "127.0.0.1" ||
+        address === "::1" || address === "::ffff:127.0.0.1";
+
+    if (previewEnabled && isLocal) {
+        return next();
+    }
+
+    return res.status(403).json({
+        success: false,
+        message: "Team Leader authentication is required."
+    });
 });
 
 // ========================================
