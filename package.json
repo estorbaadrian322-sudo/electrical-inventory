@@ -1,4 +1,3 @@
-
 {
   "name": "electrical-inventory",
   "version": "1.0.0",
@@ -25,14 +24,14 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/express": "^5.0.6",
     "@types/jsbarcode": "^3.11.4",
-    "@types/node": "^26.6.6",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
     "@zxing/browser": "^0.2.1",
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
